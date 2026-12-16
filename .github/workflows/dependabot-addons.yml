@@ -69,6 +69,7 @@ jobs:
 
       - name: "Generate new deps.json lockfile + SQLHydra updates"
         run: |
+          rm deps.json
           nix develop --impure --command make nix-lock
           nix develop --impure --command make schema-generate-sqlite
 
